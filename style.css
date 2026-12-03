@@ -1,0 +1,153 @@
+
+/* Remove default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page background */
+body {
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* Main game container */
+.game-container {
+    background: white;
+
+    width: 100%;
+    max-width: 400px;
+
+    padding: 30px 25px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Game heading */
+h1 {
+    color: #333;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Turn status */
+#status {
+    color: #555;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Game board */
+.game-board {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+/* Individual cells */
+.cell {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #f0f2ff;
+
+    font-size: clamp(35px, 10vw, 55px);
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+/* Cell hover effect */
+.cell:hover:not(:disabled) {
+    background: #dce1ff;
+    transform: scale(1.05);
+}
+
+/* X styling */
+.cell.x {
+    color: #667eea;
+}
+
+/* O styling */
+.cell.o {
+    color: #f06b8a;
+}
+
+/* Winning cells */
+.cell.winner {
+    background: #a8e6cf;
+    color: #176b48;
+}
+
+/* Restart button */
+#restartBtn {
+    background: #667eea;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+/* Button hover effect */
+#restartBtn:hover {
+    background: #4c5ed0;
+}
+
+/* Mobile responsive design */
+@media (max-width: 480px) {
+
+    .game-container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    #status {
+        font-size: 18px;
+    }
+
+}
